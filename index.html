@@ -1,0 +1,460 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2487.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px 'Helvetica Neue'}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px 'Helvetica Neue'; min-height: 15.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="ja"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Love &amp; English - Target 1900&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Tailwind CSS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- React &amp; ReactDOM --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/react@18/umd/react.production.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Babel for Browser JSX --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/@babel/standalone/babel.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Lucide Icons --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/lucide@latest"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&amp;display=swap');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Noto Sans JP', sans-serif;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-tap-highlight-color: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.glass-card {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(255, 255, 255, 0.8);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>backdrop-filter: blur(10px);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes heartBeat {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>0% { transform: scale(1); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>14% { transform: scale(1.1); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>28% { transform: scale(1); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>42% { transform: scale(1.1); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>70% { transform: scale(1); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.animate-heart { animation: heartBeat 1.5s infinite; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.animate-in { animation: slideUp 0.3s ease-out; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes slideUp {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>from { transform: translateY(20px); opacity: 0; }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>to { transform: translateY(0); opacity: 1; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-rose-50 antialiased overflow-x-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="root"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script type="text/babel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const { useState, useEffect, useCallback, useMemo } = React;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Lucide Icon Wrapper</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* 開発環境のエラー (Error #130) を防ぐため、</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* lucide.createIcon 経由でコンポーネントを安全に生成します。</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const Icon = ({ name, ...props }) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const IconComponent = useMemo(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// 文字列からコンポーネントを取得 (例: 'Heart' -&gt; lucide.Heart)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const target = lucide[name];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!target) return null;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return target;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, [name]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!IconComponent) return null;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// React.createElement を使って Lucide アイコンをレンダリング</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return React.createElement(IconComponent, { ...props });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- ターゲット1900 Section 1 (1-100) 精選データ ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const WORD_DATABASE = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 1, english: "create", japanese: "〜を創造する", partOfSpeech: "verb", example: "He created a new style of music.", exampleJp: "彼は新しいスタイルの音楽を創造した。", dummies: ["〜を破壊する", "〜を無視する", "〜を尊敬する"] },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 2, english: "increase", japanese: "増加する", partOfSpeech: "verb", example: "The population is increasing.", exampleJp: "人口が増加している。", dummies: ["減少する", "維持する", "消滅する"] },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 3, english: "improve", japanese: "〜を向上させる", partOfSpeech: "verb", example: "I want to improve my skills.", exampleJp: "自分のスキルを向上させたい。", dummies: ["〜を悪化させる", "〜を忘れる", "〜を隠す"] },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 4, english: "provide", japanese: "〜を供給する", partOfSpeech: "verb", example: "They provide us with food.", exampleJp: "彼らは私たちに食べ物を供給してくれる。", dummies: ["〜を奪う", "〜を拒む", "〜を壊す"] },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 5, english: "produce", japanese: "〜を生産する", partOfSpeech: "verb", example: "The factory produces cars.", exampleJp: "その工場は車を生産している。", dummies: ["〜を消費する", "〜を輸入する", "〜を捨てる"] },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 6, english: "allow", japanese: "〜を許可する", partOfSpeech: "verb", example: "My parents allowed me to go.", exampleJp: "両親は私が行くことを許可してくれた。", dummies: ["〜を禁止する", "〜を疑う", "〜を叱る"] },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 7, english: "prepare", japanese: "〜を準備する", partOfSpeech: "verb", example: "She is preparing for the exam.", exampleJp: "彼女は試験の準備をしている。", dummies: ["〜を片付ける", "〜を休む", "〜を諦める"] },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 8, english: "environment", japanese: "環境", partOfSpeech: "noun", example: "We must protect the environment.", exampleJp: "私たちは環境を守らなければならない。", dummies: ["経済", "歴史", "冒険"] },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 9, english: "opportunity", japanese: "機会", partOfSpeech: "noun", example: "I had an opportunity to speak.", exampleJp: "私には話す機会があった。", dummies: ["危険", "困難", "結果"] },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 10, english: "individual", japanese: "個人", partOfSpeech: "noun", example: "Respect the individual.", exampleJp: "個人を尊重しなさい。", dummies: ["集団", "政府", "企業"] },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 11, english: "scientific", japanese: "科学的な", partOfSpeech: "adj", example: "scientific evidence", exampleJp: "科学的な証拠", dummies: ["伝統的な", "一時的な", "公的な"] },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 12, english: "available", japanese: "利用可能な", partOfSpeech: "adj", example: "Is this seat available?", exampleJp: "この席は空いていますか？", dummies: ["高価な", "危険な", "不可能な"] }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const APP_KEY = "love_eng_master_v1";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const App = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [view, setView] = useState('TOP');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [isAudioEnabled, setIsAudioEnabled] = useState(true);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [progress, setProgress] = useState({});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [tickets, setTickets] = useState([]);</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [currentSession, setCurrentSession] = useState([]);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [currentIndex, setCurrentIndex] = useState(0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [timer, setTimer] = useState(10);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [showAnswer, setShowAnswer] = useState(false);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [selectedIdx, setSelectedIdx] = useState(null);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [sessionHistory, setSessionHistory] = useState([]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>useEffect(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const saved = localStorage.getItem(APP_KEY);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (saved) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const parsed = JSON.parse(saved);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setProgress(parsed.progress || {});</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setTickets(parsed.tickets || []);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, []);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const saveToStorage = (newProgress, newTickets) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>localStorage.setItem(APP_KEY, JSON.stringify({</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>progress: newProgress,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>tickets: newTickets</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const speak = (text) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!isAudioEnabled) return;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>window.speechSynthesis.cancel();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const u = new SpeechSynthesisUtterance(text);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>u.lang = 'en-US';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>u.rate = 0.9;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>window.speechSynthesis.speak(u);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const startSession = (mode) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let targetWords = [];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (mode === 'LEARNING') {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>targetWords = WORD_DATABASE</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>.filter(w =&gt; (progress[w.id]?.mastery || 0) &lt; 2)</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>.sort(() =&gt; Math.random() - 0.5)</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>.slice(0, 10);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>targetWords = WORD_DATABASE</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>.filter(w =&gt; progress[w.id]?.isReview)</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>.sort(() =&gt; Math.random() - 0.5)</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>.slice(0, 10);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (targetWords.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>alert("対象の単語がありません！");</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>setCurrentSession(targetWords.map(w =&gt; ({</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>...w,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>options: [w.japanese, ...w.dummies].sort(() =&gt; Math.random() - 0.5)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>})));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setCurrentIndex(0);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setSessionHistory([]);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setView('PLAY');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>resetTimer();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const resetTimer = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setTimer(10);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setShowAnswer(false);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setSelectedIdx(null);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>useEffect(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let interval;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (view === 'PLAY' &amp;&amp; !showAnswer &amp;&amp; timer &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>interval = setInterval(() =&gt; setTimer(t =&gt; t - 1), 1000);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else if (timer === 0 &amp;&amp; !showAnswer) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>handleAnswer(null);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return () =&gt; clearInterval(interval);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, [view, showAnswer, timer]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const handleAnswer = (choice) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const word = currentSession[currentIndex];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const isCorrect = choice === word.japanese;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setSelectedIdx(word.options.indexOf(choice));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setShowAnswer(true);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (isAudioEnabled) speak(word.english);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const newProgress = { ...progress };</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!newProgress[word.id]) newProgress[word.id] = { mastery: 0, isReview: false };</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (isCorrect) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>newProgress[word.id].mastery = Math.min(2, (newProgress[word.id].mastery || 0) + 1);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (newProgress[word.id].mastery === 2) newProgress[word.id].isReview = false;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>newProgress[word.id].mastery = 0;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>newProgress[word.id].isReview = true;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>setSessionHistory(prev =&gt; [...prev, isCorrect]);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setProgress(newProgress);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>saveToStorage(newProgress, tickets);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const nextStep = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (currentIndex &lt; currentSession.length - 1) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setCurrentIndex(currentIndex + 1);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>resetTimer();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const masteredCount = WORD_DATABASE.filter(w =&gt; progress[w.id]?.mastery === 2).length;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>let newTickets = [...tickets];</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (masteredCount &gt;= 5 &amp;&amp; !tickets.some(t =&gt; t.type === 'STAGE_1')) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>newTickets.push({<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>id: Date.now(),<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>type: 'STAGE_1',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>date: new Date().toLocaleDateString(),<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>isUsed: false<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setTickets(newTickets);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>saveToStorage(progress, newTickets);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setView('RESULT');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const toggleUseTicket = (id) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const newTickets = tickets.map(t =&gt;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>t.id === id ? { ...t, isUsed: true, usedDate: new Date().toLocaleDateString() } : t</p>
+<p class="p1"><span class="Apple-converted-space">                </span>);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setTickets(newTickets);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>saveToStorage(progress, newTickets);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const Top = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const masteredCount = WORD_DATABASE.filter(w =&gt; (progress[w.id]?.mastery || 0) === 2).length;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const activeCount = tickets.filter(t =&gt; !t.isUsed).length;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="min-h-screen flex flex-col items-center p-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="mt-16 mb-12 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;Icon name="Heart" className="text-rose-400 fill-rose-400 mx-auto animate-heart" size={40} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h1 className="text-4xl font-black text-rose-600 mt-4 tracking-tighter"&gt;Love &amp; English&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p className="text-rose-300 text-sm font-bold tracking-widest uppercase"&gt;Target 1900 Mastery&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="w-full max-w-sm space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onClick={() =&gt; startSession('LEARNING')} className="w-full py-5 bg-rose-500 text-white rounded-[2rem] font-black text-xl shadow-xl shadow-rose-200 flex items-center justify-center gap-3 active:scale-95 transition-transform"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;Icon name="Play" fill="white" size={24} /&gt; 学習をはじめる</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onClick={() =&gt; startSession('REVIEW')} className="w-full py-4 bg-white text-rose-500 border-2 border-rose-100 rounded-[2rem] font-bold flex items-center justify-center gap-2 active:scale-95 transition-transform"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;Icon name="RotateCcw" size={20} /&gt; 復習モード</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                            </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="grid grid-cols-2 gap-4 pt-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button onClick={() =&gt; setView('REWARDS')} className="relative py-4 bg-amber-400 text-white rounded-[2rem] font-bold flex flex-col items-center justify-center gap-1 shadow-lg shadow-amber-100 active:scale-95 transition-transform"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;Icon name="Ticket" size={24} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span className="text-xs"&gt;ご褒美チケット&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span className="text-lg"&gt;{activeCount} 枚&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>{activeCount &gt; 0 &amp;&amp; &lt;span className="absolute -top-1 -right-1 w-6 h-6 bg-red-500 rounded-full border-2 border-white animate-bounce flex items-center justify-center text-[10px] font-black"&gt;{activeCount}&lt;/span&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button onClick={() =&gt; setIsAudioEnabled(!isAudioEnabled)} className={`py-4 rounded-[2rem] font-bold flex flex-col items-center justify-center gap-1 shadow-sm transition ${isAudioEnabled ? 'bg-white text-sky-500 border-2 border-sky-50' : 'bg-slate-200 text-slate-500 border-2 border-slate-100'}`}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>{isAudioEnabled ? &lt;Icon name="Volume2" size={24} /&gt; : &lt;Icon name="VolumeX" size={24} /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span className="text-xs"&gt;音声ガイド&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span className="text-lg font-black"&gt;{isAudioEnabled ? 'ON' : 'OFF'}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="mt-auto mb-10 w-full max-w-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="flex justify-between items-end mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span className="text-[10px] font-black text-rose-300 uppercase tracking-widest"&gt;Mastery Status&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span className="text-sm font-black text-rose-600"&gt;{Math.round((masteredCount/WORD_DATABASE.length)*100)}%&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="h-3 bg-white rounded-full p-0.5 shadow-inner border border-rose-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="h-full bg-gradient-to-r from-rose-300 to-rose-500 rounded-full transition-all duration-1000" style={{ width: `${(masteredCount/WORD_DATABASE.length)*100}%` }} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const PlayView = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const word = currentSession[currentIndex];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!word) return null;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="min-h-screen bg-white flex flex-col"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;header className="p-6 flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onClick={() =&gt; setView('TOP')} className="p-2 text-slate-200 hover:text-rose-300 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;Icon name="Home" size={24} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="flex-1 mx-8 h-1.5 bg-slate-50 rounded-full overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="h-full bg-rose-500 transition-all duration-300" style={{ width: `${((currentIndex + 1)/currentSession.length)*100}%` }} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className={`font-mono font-black text-xl flex items-center gap-1 ${timer &lt;= 3 ? 'text-red-500 animate-pulse' : 'text-slate-300'}`}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;Icon name="Timer" size={18} /&gt; {timer}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/header&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;main className="flex-1 flex flex-col items-center justify-center px-8 pb-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="text-center mb-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="flex items-center justify-center gap-4 mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h2 className="text-6xl font-black text-slate-800 tracking-tight"&gt;{word.english}&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;button onClick={() =&gt; speak(word.english)} className="p-3 bg-rose-50 rounded-full text-rose-500 hover:bg-rose-100 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;Icon name="Volume2" size={24} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span className="px-4 py-1.5 bg-slate-50 rounded-full text-[10px] font-black text-slate-400 uppercase tracking-widest"&gt;{word.partOfSpeech}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="w-full max-w-sm space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>{word.options.map((opt, i) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;button key={i} disabled={showAnswer} onClick={() =&gt; handleAnswer(opt)} className={`w-full py-5 px-6 rounded-3xl font-bold text-lg text-left transition-all relative ${showAnswer ? opt === word.japanese ? 'bg-green-500 text-white shadow-lg z-10' : i === selectedIdx ? 'bg-red-500 text-white shadow-lg' : 'bg-slate-50 text-slate-200' : 'bg-slate-50 text-slate-700 active:scale-95'}`}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="flex justify-between items-center relative z-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;span&gt;{opt}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>{showAnswer &amp;&amp; opt === word.japanese &amp;&amp; &lt;Icon name="CheckCircle2" size={24} /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>{showAnswer &amp;&amp; i === selectedIdx &amp;&amp; opt !== word.japanese &amp;&amp; &lt;Icon name="XCircle" size={24} /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{showAnswer &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="fixed bottom-0 left-0 right-0 bg-white border-t-8 border-rose-500 p-8 pt-6 animate-in shadow-[0_-10px_40px_rgba(0,0,0,0.1)]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="max-w-sm mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;h3 className="text-3xl font-black text-slate-800 mb-4"&gt;{word.japanese}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="p-5 bg-slate-50 rounded-3xl border-l-[6px] border-rose-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="text-slate-700 font-bold italic mb-2 leading-tight"&gt;"{word.example}"&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="text-rose-500 text-sm font-bold"&gt;{word.exampleJp}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;button onClick={nextStep} className="w-full py-5 bg-slate-900 text-white rounded-3xl font-black flex items-center justify-center gap-2 hover:bg-slate-800 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>次へ進む &lt;Icon name="ChevronRight" size={20} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const ResultView = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const score = sessionHistory.filter(h =&gt; h).length;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="min-h-screen flex flex-col items-center justify-center p-8 text-center bg-rose-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="bg-white p-12 rounded-[3rem] shadow-2xl w-full max-w-sm relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="absolute -top-12 left-1/2 -translate-x-1/2 w-24 h-24 bg-rose-500 rounded-full flex items-center justify-center border-[8px] border-white shadow-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;Icon name="Sparkles" className="text-white" size={40} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h2 className="text-3xl font-black text-slate-800 mt-6"&gt;お疲れ様！&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p className="text-slate-400 font-bold mb-10 text-sm"&gt;着実にレベルアップしてるよ！&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                            </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="flex justify-between mb-10 border-y border-slate-50 py-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="flex-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="text-4xl font-black text-rose-500"&gt;{score}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="text-[10px] font-black text-slate-300 uppercase tracking-widest mt-1"&gt;Correct&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="w-px bg-slate-100" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="flex-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="text-4xl font-black text-slate-800"&gt;{Math.round((score/currentSession.length)*100)}%&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="text-[10px] font-black text-slate-300 uppercase tracking-widest mt-1"&gt;Accuracy&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onClick={() =&gt; setView('TOP')} className="w-full py-5 bg-rose-500 text-white rounded-[2rem] font-black text-lg shadow-xl shadow-rose-100 transition-transform active:scale-95"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>トップに戻る</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const RewardsView = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const actives = tickets.filter(t =&gt; !t.isUsed);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const history = tickets.filter(t =&gt; t.isUsed);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="min-h-screen bg-slate-50 p-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="max-w-sm mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;header className="flex items-center gap-4 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button onClick={() =&gt; setView('TOP')} className="p-3 bg-white rounded-2xl shadow-sm text-slate-300 hover:text-rose-400 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;Icon name="Home" size={24} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h2 className="text-2xl font-black text-slate-800 tracking-tight"&gt;ご褒美リスト&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="bg-gradient-to-br from-amber-400 to-orange-500 p-8 rounded-[2.5rem] text-white shadow-xl mb-12 relative overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;Icon name="Ticket" className="absolute -right-8 -bottom-8 opacity-20 rotate-12" size={180} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="relative z-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="text-xs font-black opacity-80 uppercase tracking-widest mb-1"&gt;Available Tickets&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="text-7xl font-black"&gt;{actives.length} &lt;span className="text-2xl opacity-80"&gt;枚&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="space-y-8 pb-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;Icon name="Award" size={14} /&gt; 未使用のチケット</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>{actives.length === 0 ? (</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="bg-white border-2 border-dashed border-slate-200 p-12 rounded-[2.5rem] text-center text-slate-400 font-bold"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>まだチケットはありません。&lt;br/&gt;学習を続けてゲットしよう！</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>) : (</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>actives.map(t =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div key={t.id} className="bg-white p-5 rounded-[2rem] shadow-sm flex items-center justify-between animate-in mb-4 border border-white"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;div className="flex items-center gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;div className="w-12 h-12 bg-amber-50 text-amber-500 rounded-2xl flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;Icon name="Ticket" size={24} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;div className="font-black text-slate-800"&gt;ご褒美券&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;div className="text-[10px] font-bold text-slate-400"&gt;{t.date} 獲得&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;button onClick={() =&gt; toggleUseTicket(t.id)} className="px-6 py-3 bg-rose-500 text-white rounded-2xl text-sm font-black shadow-lg shadow-rose-100 active:scale-90 transition-transform"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>使う！</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>))</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>{history.length &gt; 0 &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;section className="opacity-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;Icon name="History" size={14} /&gt; 使用済み履歴</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>{history.map(t =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div key={t.id} className="bg-slate-100 p-4 rounded-2xl flex items-center justify-between mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;div className="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;Icon name="CheckCircle2" size={16} className="text-slate-400" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;span className="text-sm font-bold text-slate-500 tracking-tight"&gt;チケット使用済み ({t.usedDate})&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="w-full"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{view === 'TOP' &amp;&amp; &lt;Top /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{view === 'PLAY' &amp;&amp; &lt;PlayView /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{view === 'RESULT' &amp;&amp; &lt;ResultView /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{view === 'REWARDS' &amp;&amp; &lt;RewardsView /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const root = ReactDOM.createRoot(document.getElementById('root'));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>root.render(&lt;App /&gt;);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
